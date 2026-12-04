@@ -1,17 +1,18 @@
 package tacos;
-
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -22,15 +23,19 @@ import lombok.Data;
 
 @Data
 @Entity
+@Table(name="Taco_Order")
 public class TacoOrder implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   @Id
-  @GeneratedValue(strategy = GenerationType.AUTO)
+  @GeneratedValue(strategy=GenerationType.AUTO)
   private Long id;
 
-  private Date placedAt = new Date();
+  private Date placedAt;
+
+  @ManyToOne
+  private User user;
 
   @NotBlank(message="Delivery name is required")
   private String deliveryName;
@@ -57,24 +62,27 @@ public class TacoOrder implements Serializable {
   @Digits(integer=3, fraction=0, message="Invalid CVV")
   private String ccCVV;
 
-  @OneToMany(cascade = CascadeType.ALL)
+  @ManyToMany(targetEntity=Taco.class)
   private List<Taco> tacos = new ArrayList<>();
 
-  public void addTaco(Taco taco) {
-    this.tacos.add(taco);
+  public void addTaco(Taco design) {
+    this.tacos.add(design);
   }
 
+  @PrePersist
+  void placedAt() {
+    this.placedAt = new Date();
+  }
   public BigDecimal getTotalPrice() {
-    BigDecimal total = BigDecimal.ZERO;
-    for (Taco taco : tacos) {
-      total = total.add(taco.getPrice());
-    }
-    return total;
+    return tacos.stream()
+        .flatMap(t -> t.getIngredients().stream())
+        .map(Ingredient::getPrice)
+        .reduce(BigDecimal.ZERO, BigDecimal::add);
   }
-
   public void removeTaco(int index) {
-  if (index >= 0 && index < this.tacos.size()) {
-    this.tacos.remove(index);
-  }
+    if (index >= 0 && index < tacos.size()) {
+        tacos.remove(index);
+    }
 }
 }
+
