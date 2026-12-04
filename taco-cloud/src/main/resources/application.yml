@@ -1,31 +1,17 @@
 spring:
-  security:
-    user:
-      name: buzz
-      password: infinity
   datasource:
     generate-unique-name: false
     name: tacocloud
-
-taco:
-  orders:
-    pageSize: 10
-
-
-  discount:
-    codes:
-      abcdef: 10
-
-
----
-spring:
-  config.activate.on-profile: prod
-
-  datasource:
-    url: jdbc:mysql://localhost/tacocloud
-    username: tacouser
-    password: tacopassword
+server:
+  port: 8080
 
 logging:
   level:
-    tacos: WARN
+    root: INFO
+    tacos: INFO
+    "[org.springframework.security]": INFO
+    "[org.springframework.web]": INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/taco-cloud.log
