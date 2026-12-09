@@ -23,7 +23,6 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "Taco_Order")
 public class TacoOrder implements Serializable {
 
   private static final long serialVersionUID = 1L;
@@ -37,56 +36,49 @@ public class TacoOrder implements Serializable {
   @ManyToOne
   private User user;
 
-  @ManyToOne
-  private User user;
-
-  @NotBlank(message = "Delivery name is required")
+  @NotBlank(message="Delivery name is required")
   private String deliveryName;
 
-  @NotBlank(message = "Street is required")
+  @NotBlank(message="Street is required")
   private String deliveryStreet;
 
-  @NotBlank(message = "City is required")
+  @NotBlank(message="City is required")
   private String deliveryCity;
 
-  @NotBlank(message = "State is required")
+  @NotBlank(message="State is required")
   private String deliveryState;
 
-  @NotBlank(message = "Zip code is required")
+  @NotBlank(message="Zip code is required")
   private String deliveryZip;
 
-  @CreditCardNumber(message = "Not a valid credit card number")
+  @CreditCardNumber(message="Not a valid credit card number")
   private String ccNumber;
 
-  @Pattern(regexp = "^(0[1-9]|1[0-2])([\\/])([2-9][0-9])$",
-           message = "Must be formatted MM/YY")
+  @Pattern(regexp="^(0[1-9]|1[0-2])([\\/])([2-9][0-9])$",
+           message="Must be formatted MM/YY")
   private String ccExpiration;
 
-  @Digits(integer = 3, fraction = 0, message = "Invalid CVV")
+  @Digits(integer=3, fraction=0, message="Invalid CVV")
   private String ccCVV;
 
-  @ManyToMany(targetEntity = Taco.class, cascade = CascadeType.ALL)
+  @OneToMany(cascade = CascadeType.ALL)
   private List<Taco> tacos = new ArrayList<>();
 
-  public void addTaco(Taco design) {
-    this.tacos.add(design);
-  }
-
-  @PrePersist
-  void placedAt() {
-    this.placedAt = new Date();
+  public void addTaco(Taco taco) {
+    this.tacos.add(taco);
   }
 
   public BigDecimal getTotalPrice() {
-    return tacos.stream()
-        .flatMap(t -> t.getIngredients().stream())
-        .map(Ingredient::getPrice)
-        .reduce(BigDecimal.ZERO, BigDecimal::add);
+    BigDecimal total = BigDecimal.ZERO;
+    for (Taco taco : tacos) {
+      total = total.add(taco.getPrice());
+    }
+    return total;
   }
 
   public void removeTaco(int index) {
-    if (index >= 0 && index < tacos.size()) {
-      tacos.remove(index);
-    }
+  if (index >= 0 && index < this.tacos.size()) {
+    this.tacos.remove(index);
   }
+}
 }
