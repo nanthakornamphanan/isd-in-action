@@ -14,7 +14,7 @@
       <input type="submit" value="Logout"/>
     </form>
 
-    <form method="POST" th:object="${taco}" th:action="@{/design}" id="tacoForm">
+    <form th:method="POST" th:object="${taco}" th:action="@{/design}" id="tacoForm">
 
     <span class="validationError"
           th:if="${#fields.hasErrors('ingredients')}"
