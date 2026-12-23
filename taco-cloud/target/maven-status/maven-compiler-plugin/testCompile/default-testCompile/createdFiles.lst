@@ -1,0 +1,10 @@
+tacos\data\IngredientRepositoryTests.class
+tacos\data\OrderRepositoryTests.class
+tacos\web\IngredientByIdConverterTest.class
+tacos\HomeControllerTest.class
+tacos\DesignAndOrderTacosBrowserTest.class
+tacos\DesignTacoControllerTest.class
+tacos\HomePageBrowserTest.class
+tacos\security\SecurityFlowTest.class
+tacos\TacoCloudApplicationTests.class
+tacos\web\CartControllerTest.class

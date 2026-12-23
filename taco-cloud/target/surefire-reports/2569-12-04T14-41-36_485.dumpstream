@@ -1,0 +1,5 @@
+# Created at 2569-12-04T14:41:36.692
+Boot Manifest-JAR contains absolute paths in classpath 'D:\isd-in-action\taco-cloud\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+
