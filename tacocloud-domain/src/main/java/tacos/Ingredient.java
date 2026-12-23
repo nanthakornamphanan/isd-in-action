@@ -24,5 +24,7 @@ public class Ingredient {
   public enum Type {
     WRAP, PROTEIN, VEGGIES, CHEESE, SAUCE, DRINK
   }
-
+public Ingredient(String id, String name, Type type) {
+    this(id, name, type, java.math.BigDecimal.ZERO);
+}
 }

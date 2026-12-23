@@ -5,9 +5,9 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>tacos</groupId>
+    <groupId>sia</groupId>
     <artifactId>taco-cloud-parent</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.7-SNAPSHOT</version>
   </parent>
 
   <artifactId>tacocloud-domain</artifactId>
